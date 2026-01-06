@@ -24,11 +24,11 @@ export class SuccessModalComponent {
       clearTimeout(this.timeoutId);
     }
 
-    // Auto close after 3 seconds
-    this.timeoutId = setTimeout(() => {
-      this.close();
-    }, 3000);
-  }
+  //   // Auto close after 3 seconds
+  //   this.timeoutId = setTimeout(() => {
+  //     this.close();
+  //   }, 3000);
+   }
 
   close() {
     this.isVisible.set(false);

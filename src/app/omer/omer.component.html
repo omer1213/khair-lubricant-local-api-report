@@ -1,0 +1,36 @@
+<div class="print-container">
+  <div class="header">
+    <h1>Invoice Print</h1>
+    <div *ngIf="invoiceData">
+      <div>Invoice #: {{ invoiceData.invoice.invoice_no }}</div>
+      <div>Date: {{ invoiceData.invoice.invoice_date }}</div>
+      <div>Customer: {{ invoiceData.invoice.party_displayname }}</div>
+    </div>
+  </div>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Rate</th>
+        <th>Net</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let it of getDisplayItems(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ it.item_name }}</td>
+        <td>{{ it.invoiced_qty }}</td>
+        <td>{{ it.invoiced_rate }}</td>
+        <td>{{ it.invoiced_netprice }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer" *ngIf="invoiceData">
+    <div>Total Items: {{ invoiceData.invoiced.length }}</div>
+    <div>Invoice ID: {{ invoiceData.invoice.invoice_id }}</div>
+  </div>
+</div>

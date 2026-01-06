@@ -1,0 +1,27 @@
+.print-container {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 16px;
+  color: #000;
+}
+.header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.items-table th, .items-table td {
+  border: 1px solid #333;
+  padding: 6px;
+  text-align: left;
+}
+.footer {
+  margin-top: 16px;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .print-container, .print-container * { visibility: visible; }
+  .print-container { position: absolute; left: 0; top: 0; width: 100%; }
+}
